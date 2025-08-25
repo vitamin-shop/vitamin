@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaminShopTunisia | Professional Supplements</title>
+    
+    <!-- === LOGO POUR L'ONGLET DU NAVIGATEUR (FAVICON) AJOUTÉ ICI === -->
+    <link rel="icon" type="image/png" href="https://quickimagetools.com/uploads/image_68ac66b16c7688.45275603.png">
+    
+    <!-- Link ai fogli di stile esterni -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Teko:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Link al tuo file CSS personalizzato -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="logo"><a href="#" id="logo-link">VITAMIN<span>SHOP</span></a></div>
+        <div class="nav-links">
+            <a id="home-link">Accueil</a>
+            <a href="#categories">Produits</a>
+            <a href="#">Nutrition</a>
+            <a href="https://www.instagram.com/vitaminshoptunisia" target="_blank">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section" id="hero">
+            <div class="hero-content"><h1>PERFORMANCE REDEFINED</h1><span class="tagline">L'EXCELLENCE EN NUTRITION SPORTIVE</span></div>
+        </section>
+        
+        <section class="categories-section" id="categories">
+             <div class="section-header"><h2>EXPLORER PAR OBJECTIF</h2></div>
+             <div class="categories-container">
+                <div class="category-card" data-category="whey" style="background-image: url('https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=2070&auto-format&fit=crop');"><div class="category-content"><h3>Whey</h3></div></div>
+                <div class="category-card" data-category="gainers" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto-format&fit=crop');"><div class="category-content"><h3>Mass Gainers</h3></div></div>
+                <div class="category-card" data-category="creatine" style="background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2069&auto=format&fit=crop');"><div class="category-content"><h3>Creatine</h3></div></div>
+                <div class="category-card" data-category="multivitamin" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto-format&fit=crop');"><div class="category-content"><h3>Multivitamin</h3></div></div>
+                <div class="category-card" data-category="bruleurs" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto-format&fit=crop');"><div class="category-content"><h3>Brûleurs</h3></div></div>
+                <div class="category-card" data-category="preworkout" style="background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop');"><div class="category-content"><h3>Pre-Workout</h3></div></div>
+                <div class="category-card" data-category="bcaaeaa" style="background-image: url('https://quickimagetools.com/uploads/image_68ac6d6da63715.32065882.jpg');"><div class="category-content"><h3>Accessoires</h3></div></div>
+                <div class="category-card" data-category="snacks" style="background-image: url('https://quickimagetools.com/uploads/image_68ac6da30e6c76.94185024.jpg');"><div class="category-content"><h3>acide aminé</h3></div></div>
+            </div>
+        </section>
+
+        <section id="products-section" class="section-hidden">
+            <div class="section-header"><h2 id="products-title">Notre Collection</h2></div>
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <a href="#" id="back-to-categories-btn" class="btn-primary"><i class="fas fa-arrow-left"></i> Retour aux catégories</a>
+            </div>
+            <div class="products-container" id="products-list-container"></div>
+        </section>
+
+        <section id="checkout-section" class="section-hidden">
+             <div class="checkout-grid">
+                 <div class="checkout-form">
+                     <h3 class="form-title">Informations de Livraison</h3>
+                     <form id="checkout-form">
+                         <div class="form-group"><label for="name">Nom Complet</label><input type="text" id="name" required></div>
+                         <div class="form-group"><label for="address">Adresse</label><input type="text" id="address" required></div>
+                         <div class="form-group"><label for="city">Ville</label><input type="text" id="city" required></div>
+                         <div class="form-group"><label for="phone">Numéro de Téléphone</label><input type="tel" id="phone" required></div>
+                     </form>
+                 </div>
+                 <div class="checkout-summary">
+                     <h3 class="summary-title">Récapitulatif</h3>
+                     <div id="order-items-summary"></div>
+                     <div class="order-total"><span>TOTAL</span><span id="order-total-price">0 TND</span></div>
+                     <button class="btn-primary w-100" id="place-order-btn" style="margin-top: 2rem;">Passer la Commande</button>
+                 </div>
+             </div>
+        </section>
+
+    </main>
+
+    <div class="cart-modal" id="cart-modal"><div class="cart-content"><div class="cart-header"><h2>Votre Panier</h2><button class="close-cart" id="close-cart-btn">&times;</button></div><div class="cart-items-list" id="cart-items-list"></div><div class="cart-summary"><div class="summary-total"><span>Total</span><span id="cart-total-price">0 TND</span></div><button class="btn-primary w-100" id="go-to-checkout-btn">Procéder au Paiement</button></div></div></div>
+    
+    <div class="floating-action-group">
+        <a href="https://www.instagram.com/vitaminshoptunisia" target="_blank" class="floating-btn instagram-btn"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/216XXXXXXXXX" target="_blank" class="floating-btn whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="floating-btn cart-btn" id="cart-btn">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </a>
+    </div>
+
+    <!-- Link al tuo file JavaScript, 'defer' assicura che venga eseguito dopo il caricamento dell'HTML -->
+    <script src="script.js" defer></script>
+</body>
+</html>
